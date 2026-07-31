@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Take Attendance -- Smart Attendance System{% endblock %}
+
+{% block content %}
+<h1>Take Attendance</h1>
+<p>Position your face in front of the camera. Recognized students are
+   marked present automatically -- no need to click anything.</p>
+
+<div class="video-container">
+  <img src="{{ url_for('video_feed') }}" alt="Live camera feed" class="video-feed">
+</div>
+
+<div class="info-box">
+  <p><strong>Green box</strong> = recognized student, attendance marked automatically.</p>
+  <p><strong>Red box</strong> = face detected but not recognized (not registered, or encodings need rebuilding).</p>
+</div>
+{% endblock %}

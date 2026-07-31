@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Students -- Smart Attendance System{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Registered Students</h1>
+  <a href="{{ url_for('build_encodings_route') }}" class="btn btn-secondary">Rebuild Encodings</a>
+</div>
+
+{% if students %}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Student ID</th><th>Name</th><th>Department</th>
+      <th>Face Samples</th><th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for student in students %}
+    <tr>
+      <td>{{ student.student_id }}</td>
+      <td>{{ student.name }}</td>
+      <td>{{ student.department or '--' }}</td>
+      <td>
+        {% if student.sample_count > 0 %}
+          <span class="badge badge-success">{{ student.sample_count }} captured</span>
+        {% else %}
+          <span class="badge badge-warning">No samples yet</span>
+        {% endif %}
+      </td>
+      <td class="actions">
+        <a href="{{ url_for('capture_faces', student_id=student.student_id) }}" class="btn-small">Capture Faces</a>
+        <form method="POST" action="{{ url_for('remove_student', student_id=student.student_id) }}"
+              onsubmit="return confirm('Remove {{ student.name }}? This cannot be undone.');" style="display:inline;">
+          <button type="submit" class="btn-small btn-danger">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state">No students registered yet. <a href="{{ url_for('register') }}">Register your first student</a>.</p>
+{% endif %}
+{% endblock %}

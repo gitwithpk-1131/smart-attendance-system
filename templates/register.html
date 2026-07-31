@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Register Student -- Smart Attendance System{% endblock %}
+
+{% block content %}
+<h1>Register New Student</h1>
+
+<form method="POST" class="form-card">
+  <div class="field">
+    <label for="student_id">Student ID</label>
+    <input type="text" id="student_id" name="student_id" required placeholder="e.g. S001">
+  </div>
+  <div class="field">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" required placeholder="e.g. Alice Johnson">
+  </div>
+  <div class="field">
+    <label for="department">Department (optional)</label>
+    <input type="text" id="department" name="department" placeholder="e.g. Computer Science">
+  </div>
+  <button type="submit" class="btn btn-primary">Register Student</button>
+</form>
+
+<div class="info-box">
+  <h3>Next steps after registering</h3>
+  <ol>
+    <li>Register the student's basic details using the form above.</li>
+    <li>Go to the <a href="{{ url_for('students') }}">Students</a> page and click
+      "Capture Faces" for that student -- this opens your webcam locally to
+      collect face samples (requires running the app on a machine with a camera).</li>
+    <li>Click "Rebuild Encodings" once all students have face samples captured,
+      so the recognition system picks up the new data.</li>
+  </ol>
+</div>
+{% endblock %}

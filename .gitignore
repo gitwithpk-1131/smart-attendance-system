@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+attendance.db
+dataset/*/
+!dataset/.gitkeep
+encodings/*.pkl
+reports/*
+!reports/.gitkeep
+.DS_Store
+Thumbs.db

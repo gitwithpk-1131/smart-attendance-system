@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard -- Smart Attendance System{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value">{{ stats.total_students }}</div>
+    <div class="stat-label">Total Students</div>
+  </div>
+  <div class="stat-card stat-present">
+    <div class="stat-value">{{ stats.present_today }}</div>
+    <div class="stat-label">Present Today</div>
+  </div>
+  <div class="stat-card stat-absent">
+    <div class="stat-value">{{ stats.absent_today }}</div>
+    <div class="stat-label">Absent Today</div>
+  </div>
+</div>
+
+<h2>Today's Attendance ({{ today }})</h2>
+{% if today_records %}
+<table class="data-table">
+  <thead>
+    <tr><th>Student ID</th><th>Name</th><th>Time</th></tr>
+  </thead>
+  <tbody>
+    {% for record in today_records %}
+    <tr>
+      <td>{{ record.student_id }}</td>
+      <td>{{ record.name }}</td>
+      <td>{{ record.time }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty-state">No attendance recorded yet today. <a href="{{ url_for('attendance_live') }}">Start taking attendance</a>.</p>
+{% endif %}
+
+<div class="quick-actions">
+  <a href="{{ url_for('attendance_live') }}" class="btn btn-primary">Take Attendance</a>
+  <a href="{{ url_for('register') }}" class="btn btn-secondary">Register New Student</a>
+  <a href="{{ url_for('reports') }}" class="btn btn-secondary">View Reports</a>
+</div>
+{% endblock %}
